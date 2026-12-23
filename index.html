@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>moomoojs.txt</title>
+    <style>
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #ffffff;
+        }
+
+        body {
+            padding: 0;
+        }
+
+        pre {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+            overflow: auto;
+            color: #24292f;
+            background: #ffffff;
+            font-family: Consolas, Monaco, "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre;
+            tab-size: 4;
+        }
+    </style>
+</head>
+<body>
+    <pre id="source"></pre>
+
+    <script>
+        async function loadSourceCode() {
+            const sourceElement = document.getElementById("source");
+
+            try {
+                const response = await fetch("./moomoo.js", { cache: "no-store" });
+
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status + " - moomoojs.txt was not found");
+                }
+
+                const sourceCode = await response.text();
+                sourceElement.textContent = sourceCode;
+            } catch (error) {
+                sourceElement.textContent = "Unable to load source code: " + error.message;
+            }
+        }
+
+        loadSourceCode();
+    </script>
+</body>
+</html>
